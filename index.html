@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labyrint pro Kubu</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0d0d14;
+            color: #c0b090;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        h1 {
+            color: #e8a020;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        canvas {
+            display: block;
+            border: 2px solid #2a2520;
+            border-radius: 4px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.85rem;
+        }
+
+        .controls section h2 {
+            color: #e8a020;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .controls kbd {
+            display: inline-block;
+            background: #1a1816;
+            border: 1px solid #3a3530;
+            border-radius: 3px;
+            padding: 0.1rem 0.4rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #e0d0b0;
+            min-width: 1.5em;
+            text-align: center;
+        }
+
+        .controls table {
+            border-collapse: collapse;
+        }
+
+        .controls td {
+            padding: 0.15rem 0.4rem;
+        }
+
+        .controls td:first-child {
+            text-align: right;
+        }
+    </style>
+<link rel="modulepreload" href="/labyrint-web/labyrint-pro-kubu-3c94ff2a1eaf73ca.js" crossorigin="anonymous" integrity="sha384-Y+7XJvX5W37viKo+jITe6Bbe7ajzTDm2Gwga/PfH2UCnLN74P7p0urmzXd/ymXYL"><link rel="preload" href="/labyrint-web/labyrint-pro-kubu-3c94ff2a1eaf73ca_bg.wasm" crossorigin="anonymous" integrity="sha384-PKeSrAb11oaDGCDRSwJa+nOq9VuFZrw2fITGRrQJheuS56IZW6d5NMsLKqtgRrhl" as="fetch" type="application/wasm"></head>
+<body>
+    <div class="game-container">
+        <h1>Labyrint pro Kubu</h1>
+
+        
+<script type="module">
+import init, * as bindings from '/labyrint-web/labyrint-pro-kubu-3c94ff2a1eaf73ca.js';
+const wasm = await init({ module_or_path: '/labyrint-web/labyrint-pro-kubu-3c94ff2a1eaf73ca_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+
+        <div class="controls">
+            <section>
+                <h2>Pohyb</h2>
+                <table>
+                    <tr><td><kbd>W</kbd> <kbd>&uarr;</kbd></td><td>nahoru</td></tr>
+                    <tr><td><kbd>S</kbd> <kbd>&darr;</kbd></td><td>dol&#367;</td></tr>
+                    <tr><td><kbd>A</kbd> <kbd>&larr;</kbd></td><td>vlevo</td></tr>
+                    <tr><td><kbd>D</kbd> <kbd>&rarr;</kbd></td><td>vpravo</td></tr>
+                </table>
+            </section>
+            <section>
+                <h2>Kamera</h2>
+                <table>
+                    <tr><td><kbd>Q</kbd> <kbd>E</kbd></td><td>rotace</td></tr>
+                    <tr><td><kbd>R</kbd> <kbd>F</kbd></td><td>sklon (30&#176;&#8211;60&#176;)</td></tr>
+                </table>
+            </section>
+        </div>
+    </div>
+</body>
+</html>
